@@ -1,4 +1,4 @@
-Welcome to the gauge.s-sorek.uk documentation page.
+Welcome to the Gauge.S documentation page.
 
 Basic single button controls are as follows:
 * Single press - advance to next parameter.
