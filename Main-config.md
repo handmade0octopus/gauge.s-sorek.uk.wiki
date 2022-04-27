@@ -19,6 +19,16 @@ You can set how many rows and columns you have - by default you have 2 rows and 
 ```
 
 
+### SNAKE!
+Snake is default turned off, this it to prevent you playing it while driving, don't do it!
+
+To enter snake repeatedly press button during boot screen until you see it started.
+
+```json
+"snake": true,
+```
+
+
 ## WiFi features
 ### Basic WiFi
 Basic WiFi configuration features consist of SSID and password setup.
