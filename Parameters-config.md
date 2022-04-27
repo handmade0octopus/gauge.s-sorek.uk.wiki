@@ -62,7 +62,7 @@ In telegram mode you repeat the same query to get telegram back but you need to 
 ```
 As you see we skipped ``"offset"`` and ``"length"`` because it's calculated automatically from ``"address"``
 
-## CAN
+### CAN
 CAN bus is available and is very easy to use. Most of same rules apply to CAN as to the others, instead of ``"address"`` in parameter or main config you need to specify ``"canSpeed"`` and ``"canId"`` frame - note, you can use normal decimal number without ``""`` or with them to input HEX number eg. ``canId: "0x1FF"``.
 
 
@@ -79,5 +79,62 @@ Here is example how to get RPM data from KData/Megasquirt ECU.
 },
 ```
 
+## Predefined parameters
+
+Some parameters are pre defined and can be found and accessed.
+
+Some can be only accessed when specific peripheral is connected, for example ``"gps": true`` needs to be set for GPS external module to be used.
+
+Accelerometer once connected (provided it's I2C ADXL345) will be shown automatically.
+
+| Parameter name | Description |
+| ----------- | ----------- |
+| Accel X | Acceleration in G |
+| Accel Y | Acceleration in G |
+| Accel Z | Acceleration in G |
+| GPS Speed | Rerutns KPH; needs ``"gps": on`` |
+| GPS North | Returns degrees to north; needs ``"gps": on`` |
+| GPS Altitude | Meters over sea level; needs ``"gps": on`` |
+| GPS Latitude | Latitude 6 decimals XX.XXXXXX; needs ``"gps": on`` |
+| GPS Longitude | Longitude 6 decimals XX.XXXXXX; needs ``"gps": on`` |
+
+Acceleration is reset to 0 offset at the beginning of Gauge.S starts.
+
+# Expressions
+Expressions are special math functions that let you calculate data in more complicated way.
+
+Example below shows how to calculate fuel usage in litres per hour based off Engine Speed and Fuel Injector time in milliseconds.
+
+```json
+{
+	"header": "Fuel usage",
+	"unit": "l/h",
+	"expr": "(x/60)*(y/1000)*(250/16.6667)*3", // Change 328i 250cc/min to 180cc/min for green injectors 320i/323i/325i, 280cc for 330i
+	"x": "Engine Speed",
+	"y": "Fuel Inj"
+},```
+
+You can use up to three parameters ``"x", "y", "z"`` this way, remember they need to match names on other parameters ``"header"`` name.
 
 
+### Boolean & bitwise logic
+You can use boolean operators such as ``||, &&, ==, >, >=, <, <=`` o bitwise logic operators ``|, &, >>, <<, ^`` to get parameters to act in certain way. For example the one below will flash screen with warning when we exceed 3000 RPM when engine is colder than 80°C.
+
+```json
+{
+  "header": "Is car cold",
+  "unit": "bool",
+  "expr": "((x>3000)&&(y<80))",
+  "x": "Engine Speed",
+  "y": "Coolant Temp",
+  "hidden": true,
+  "noLog": true,
+  "flashPoint": 1
+}
+```
+
+
+## Functions
+We can use ``functions()`` with different names inside expressions which allows us to basically program our device on higher level. This is basics of functional programming and more and more functions will be added in future.
+
+### 
