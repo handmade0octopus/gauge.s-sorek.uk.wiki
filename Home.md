@@ -1,5 +1,13 @@
 Welcome to the gauge.s-sorek.uk documentation page.
 
+Basic single button controls are as follows:
+* Single press - advance to next parameter.
+* Double press - go back to previous parameter.
+* Long press - change currently active grid screen.
+* Triple press - change currently active grid screen mode.
+* Very long press - enter menu - single/double press to advance/go back, long press to accept, very long press to exit menu.
+* Keep button pressed for 20s - reset device.
+
 ***
 
 # 1. PCB pinout
