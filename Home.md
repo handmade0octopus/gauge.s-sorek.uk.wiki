@@ -8,6 +8,12 @@ Basic single button controls are as follows:
 * Very long press - enter menu - single/double press to advance/go back, long press to accept, very long press to exit menu.
 * Keep button pressed for 20s - reset device.
 
+Please watch video before using this Repository:
+
+[![Gauge.S](https://img.youtube.com/vi/v5P81D6qujs/0.jpg)](https://youtu.be/v5P81D6qujs)
+
+https://youtu.be/v5P81D6qujs
+
 ***
 
 ## PCB pinout
