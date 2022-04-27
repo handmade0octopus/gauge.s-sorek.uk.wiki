@@ -10,7 +10,7 @@ Basic single button controls are as follows:
 
 ***
 
-# 1. PCB pinout
+## PCB pinout
 Depending on your PCB version, it varies slightly in terms which FW version you are able to run.
 
 All pins are marked on PCB, here is list of PCB pins with their respective name you can find on the board itself.
@@ -37,7 +37,7 @@ Versions of PCB stating v3.4 and newer don't need external resistor soldering, t
 
 ### ALWAYS LOOK ON WHAT IT SAYS ON PCB WHEN CONNECTING TO THE CLUSTER NOT AT THE WIRE COLOURS!
 
-# 2. Configuration
+## Configuration
 ### [Main configuration](main-config)
 ### [Parameters configuration](param-config)
 ### [Configurations for different ECUs (definitions)](https://github.com/handmade0octopus/gauge.s-sorek.uk/tree/master/definitions)
