@@ -2,6 +2,8 @@ Gauge.S is natively configured with few plug-in devices and sensors.
 
 # Devices
 
+All predefined devices supported by Gauge.S are [listed there](Parameters-config#predefined-parameters).
+
 ## Accelerometer
 If ADXL345 3 axis accelerometer is used, only need to connect I2C version SDA, SCL(clock), 3.3V and GND pins to the device.
 
