@@ -7,17 +7,17 @@ Let's first take a look at some basic things, each parameter is enclosed in ``{}
 
 ```json
 {
-	"header": "Coolant Temp", // needs to be unique name!
-	"alias": "Coolant", // you can name it anyway you want, this is short name that will be displayed
-	"unit": "°C", // unit of the parameter
-	"dec": 1, // how many decimal numbers you want to see displayed/logged on each parameter, default is 2
-	"max": 110, // min and max are used to set constant scale of graph used to display the data, if not defined, Gauge.S will adjust this scaling dynamically
-	"min": -10,
-	"hidden": false, // you can hide your parameter from being displayed but it sill will be logged
-	"noLog": false, // you can make parameter to not be loggable,
-	"resetTime": 0, // you can set how often min/max values displayed are resetted, to make them reset only manually you just need to put in value 0, default is 5s
-	"flashPoint": 120, // you can set your device to flash if value reported is exceeded in this case when its over 120, you can set it for RPM as shift lights or just warn you on some parameters
-	"autoLogPoint": 80, // log will automatically start after value is exceeded (in this case when car warms up above 80°C)
+  "header": "Coolant Temp", // needs to be unique name!
+  "alias": "Coolant", // you can name it anyway you want, this is short name that will be displayed
+  "unit": "°C", // unit of the parameter
+  "dec": 1, // how many decimal numbers you want to see displayed/logged on each parameter, default is 2
+  "max": 110, // min and max are used to set constant scale of graph used to display the data, if not defined, Gauge.S will adjust this scaling dynamically
+  "min": -10,
+  "hidden": false, // you can hide your parameter from being displayed but it sill will be logged
+  "noLog": false, // you can make parameter to not be loggable,
+  "resetTime": 0, // you can set how often min/max values displayed are resetted, to make them reset only manually you just need to put in value 0, default is 5s
+  "flashPoint": 120, // you can set your device to flash if value reported is exceeded in this case when its over 120, you can set it for RPM as shift lights or just warn you on some parameters
+  "autoLogPoint": 80, // log will automatically start after value is exceeded (in this case when car warms up above 80°C)
 },
 ```
 
@@ -35,14 +35,14 @@ First you need to set proper ``"address"`` in main config - this will be the add
 ```json
 "address": ["0x12", "0x05", "0x0B", "0xB0", "0xAC"],
 "ecuparam": [
-		{
-			"header": "Coolant Temp",
-			"unit": "°C",
-			"offset": 16, // as you see byte we are after is at position 16
-			"length": 1, // parameter is 1 byte wide
-			"mul": 0.75, // in this example 
-			"add": -48
-		},
+    {
+      "header": "Coolant Temp",
+      "unit": "°C",
+      "offset": 16, // as you see byte we are after is at position 16
+      "length": 1, // parameter is 1 byte wide
+      "mul": 0.75, // in this example 
+      "add": -48
+    },
 ]
 ```
 
@@ -53,11 +53,11 @@ In telegram mode you repeat the same query to get telegram back but you need to 
 
 ```json
 {
-	"header": "Coolant Temp",
-	"unit": "°C",
-	"address": "0x000000DA5A" // here is address parameter, you can find more parameters in RomRaider or TunerPro definitions
-	"mul": 0.747,
-	"add": -48
+  "header": "Coolant Temp",
+  "unit": "°C",
+  "address": "0x000000DA5A" // here is address parameter, you can find more parameters in RomRaider or TunerPro definitions
+  "mul": 0.747,
+  "add": -48
 },
 ```
 As you see we skipped ``"offset"`` and ``"length"`` because it's calculated automatically from ``"address"``
@@ -69,13 +69,13 @@ CAN bus is available and is very easy to use. Most of same rules apply to CAN as
 Here is example how to get RPM data from KData/Megasquirt ECU.
 ```json
 {
-	"header": "Engine Speed",
-	"unit": "RPM",
-	"canId": 1520,
-	"offset": 6,
-	"length": 2,
-	"max": 7000,
-	"dec": 0
+  "header": "Engine Speed",
+  "unit": "RPM",
+  "canId": 1520,
+  "offset": 6,
+  "length": 2,
+  "max": 7000,
+  "dec": 0
 },
 ```
 
@@ -107,11 +107,11 @@ Example below shows how to calculate fuel usage in litres per hour based off Eng
 
 ```json
 {
-	"header": "Fuel usage",
-	"unit": "l/h",
-	"expr": "(x/60)*(y/1000)*(250/16.6667)*3", // Change 328i 250cc/min to 180cc/min for green injectors 320i/323i/325i, 280cc for 330i
-	"x": "Engine Speed",
-	"y": "Fuel Inj"
+  "header": "Fuel usage",
+  "unit": "l/h",
+  "expr": "(x/60)*(y/1000)*(250/16.6667)*3", // Change 328i 250cc/min to 180cc/min for green injectors 320i/323i/325i, 280cc for 330i
+  "x": "Engine Speed",
+  "y": "Fuel Inj"
 }
 ```
 
@@ -148,19 +148,19 @@ Clips ``x`` value to the maximum of 99 - used with Economy gauge:
 
 ```json
 {
-	"header": "Economy",
-	"unit": "l/100km",
-	"expr": "clip(100*x/(y+0.1))",
-//	"expr": "clip(282.481*y/100*(x+0.1))", // MPG
-	"x": "Fuel usage",
-	"y": "Speed" // remember to add "mul": 0.621371, to speed calculation!
+  "header": "Economy",
+  "unit": "l/100km",
+  "expr": "clip(100*x/(y+0.1))",
+//  "expr": "clip(282.481*y/100*(x+0.1))", // MPG
+  "x": "Fuel usage",
+  "y": "Speed" // remember to add "mul": 0.621371, to speed calculation!
 }
 ```
 
 Code:
 ```cpp
-static float clip(float x) {		
-	return x > 99 ? 99.0 : x;
+static float clip(float x) {    
+  return x > 99 ? 99.0 : x;
 }
 ```
 
@@ -170,30 +170,30 @@ Feature allowing us to convert l/100km and speed reading into average economy. R
 Example:
 ```json
 {
-	"header": "Econ avg 1",
-	"unit": "l/100km",
-	"expr": "avg(\"Econ avg 1\",x, y)", // We point to store AVG calculations inside same parameter as declared
-	"x": "Economy",
-	"y": "Speed",
-	"avgLen": 20.0 // This sets 20km of last gathered data
+  "header": "Econ avg 1",
+  "unit": "l/100km",
+  "expr": "avg(\"Econ avg 1\",x, y)", // We point to store AVG calculations inside same parameter as declared
+  "x": "Economy",
+  "y": "Speed",
+  "avgLen": 20.0 // This sets 20km of last gathered data
 }
 ```
 
 Code:
 ```cpp
 static float avg(const char* fun, float x, float y) {
-	// Search for named parameter to store AVG data in
-	DataEntry* dat = processor.getDataCstr(fun);
-	if(!dat->name.equals(fun)) return 0;
-	if(y == 0) return dat->average;
-	
-	float distance = y/(3600*dat->eventsPerSecond);
-	// Using min/max reset we can trigger reset on this AVG calculations too!
-	if(dat->resetAvg < dat->avgLimit-1) dat->resetAvg += distance;
-	if(dat->resetAvg == 0) dat->resetAvg = 0.001;
-	dat->average = (dat->average*(dat->resetAvg - distance) + distance*x)/dat->resetAvg;
+  // Search for named parameter to store AVG data in
+  DataEntry* dat = processor.getDataCstr(fun);
+  if(!dat->name.equals(fun)) return 0;
+  if(y == 0) return dat->average;
+  
+  float distance = y/(3600*dat->eventsPerSecond);
+  // Using min/max reset we can trigger reset on this AVG calculations too!
+  if(dat->resetAvg < dat->avgLimit-1) dat->resetAvg += distance;
+  if(dat->resetAvg == 0) dat->resetAvg = 0.001;
+  dat->average = (dat->average*(dat->resetAvg - distance) + distance*x)/dat->resetAvg;
 
-	return dat->average;
+  return dat->average;
 }
 ```
 
@@ -203,27 +203,27 @@ Stores trip data, resets with min/max trigger.
 Example:
 ```json
 {
-	"header": "Trip 1",
-	"unit": "km",
-	"expr": "trip(\"Trip 1\",x)",
-	"x": "Speed"
+  "header": "Trip 1",
+  "unit": "km",
+  "expr": "trip(\"Trip 1\",x)",
+  "x": "Speed"
 },
 ```
 
 Code:
 ```cpp
 static float trip(const char* fun, float x) {
-	DataEntry* dat = processor.getDataCstr(fun);
-	if(dat == nullptr || !dat->name.equals(fun)) return 0;
-	if(dat->resetAvg == 0) {
-		dat->average = 0;
-		dat->resetAvg += 1;
-	}
-	if(x != 0) {
-		float distance = x/(3600*dat->eventsPerSecond);
-		dat->average += distance;
-	}
-	return dat->average;
+  DataEntry* dat = processor.getDataCstr(fun);
+  if(dat == nullptr || !dat->name.equals(fun)) return 0;
+  if(dat->resetAvg == 0) {
+    dat->average = 0;
+    dat->resetAvg += 1;
+  }
+  if(x != 0) {
+    float distance = x/(3600*dat->eventsPerSecond);
+    dat->average += distance;
+  }
+  return dat->average;
 }
 ```
 
@@ -245,17 +245,17 @@ Example:
 Code:
 ```cpp
 static float delta(const char* fun, float x) {
-	DataEntry* dat = processor.getDataCstr(fun);
-	if(dat == nullptr || !dat->name.equals(fun)) return 0;
-	uint32_t nowMillis = millis();
-	float timeDifference = ((nowMillis - dat->resetAvg)/1000);
-	float xDifference = x - dat->average;
-	if(xDifference != 0 && timeDifference != 0) {
-		dat->avgLimit = xDifference/timeDifference; 
-		dat->average = x;
-		dat->resetAvg = nowMillis;
-	}
-	return dat->avgLimit;
+  DataEntry* dat = processor.getDataCstr(fun);
+  if(dat == nullptr || !dat->name.equals(fun)) return 0;
+  uint32_t nowMillis = millis();
+  float timeDifference = ((nowMillis - dat->resetAvg)/1000);
+  float xDifference = x - dat->average;
+  if(xDifference != 0 && timeDifference != 0) {
+    dat->avgLimit = xDifference/timeDifference; 
+    dat->average = x;
+    dat->resetAvg = nowMillis;
+  }
+  return dat->avgLimit;
 }
 ```
 
@@ -267,8 +267,8 @@ Will be changed for sure, but you can get current milliseconds since first calli
 Code:
 ```cpp
 static float getMillis() {
-	static uint32_t startTime = millis();
-	return millis() - startTime;
+  static uint32_t startTime = millis();
+  return millis() - startTime;
 }
 ```
 
@@ -312,30 +312,30 @@ Example:
 Code:
 ```cpp
 static float lutTableExpr(const char* fun, float x) {
-	DataEntry* dat = processor.getDataCstr(fun);
-	if(dat == nullptr || !dat->name.equals(fun) || dat->lutTableSize == 0 || dat->lutTable == nullptr) return 0;
+  DataEntry* dat = processor.getDataCstr(fun);
+  if(dat == nullptr || !dat->name.equals(fun) || dat->lutTableSize == 0 || dat->lutTable == nullptr) return 0;
 
-	float x1 = 0;
-	float y1 = 0;
-	float x2 = 0;
-	float y2 = 0;
-	float val = 0;
-	if(x <= dat->lutTable[0]) return dat->lutTable[dat->index(0, 1)];
-	else if(x >= dat->lutTable[dat->lutTableSize-1]) return dat->lutTable[dat->index(dat->lutTableSize-1, 1)];
-	for(uint8_t i = 0; i < dat->lutTableSize-1; i++) {
-		val = dat->lutTable[i];
-		if(x > val) {
-			x1 = dat->lutTable[i];
-			y1 = dat->lutTable[dat->index(i, 1)];
-			x2 = dat->lutTable[i+1];
-			y2 = dat->lutTable[dat->index(i+1, 1)];
-		}
-	}
+  float x1 = 0;
+  float y1 = 0;
+  float x2 = 0;
+  float y2 = 0;
+  float val = 0;
+  if(x <= dat->lutTable[0]) return dat->lutTable[dat->index(0, 1)];
+  else if(x >= dat->lutTable[dat->lutTableSize-1]) return dat->lutTable[dat->index(dat->lutTableSize-1, 1)];
+  for(uint8_t i = 0; i < dat->lutTableSize-1; i++) {
+    val = dat->lutTable[i];
+    if(x > val) {
+      x1 = dat->lutTable[i];
+      y1 = dat->lutTable[dat->index(i, 1)];
+      x2 = dat->lutTable[i+1];
+      y2 = dat->lutTable[dat->index(i+1, 1)];
+    }
+  }
 
-	if(x1 == x2) return y1;
+  if(x1 == x2) return y1;
 
-	val = y1 + ((x-x1)/(x2-x1))*(y2-y1);
-	return val;
+  val = y1 + ((x-x1)/(x2-x1))*(y2-y1);
+  return val;
 }
 ```
 
@@ -358,10 +358,10 @@ Example:
 Code:
 ```cpp
 static float brightnessExpr(float x) {
-	if(x >= 98) fadeBrightness = 255;
-	else if( x <= 20) fadeBrightness = 50;
-	else fadeBrightness = x*255/100;
-	return x;
+  if(x >= 98) fadeBrightness = 255;
+  else if( x <= 20) fadeBrightness = 50;
+  else fadeBrightness = x*255/100;
+  return x;
 }
 ```
 
@@ -372,8 +372,8 @@ Used to map X from in(min-max) to out(min-max)
 Code:
 ```cpp
 static float mapExpr(float x, float in_min, float in_max, float out_min, float out_max) {
-	if(in_max == in_min) in_max += 0.01;
-	return ((x - in_min) * (out_max - out_min) / (in_max - in_min) + out_min);
+  if(in_max == in_min) in_max += 0.01;
+  return ((x - in_min) * (out_max - out_min) / (in_max - in_min) + out_min);
 }
 ```
 
@@ -382,27 +382,27 @@ Returns filtered last y values from chosen parameter, up to 128. Can't be used f
 
 Example:
 ```
- {
-	"header": "Filter Analog",
-	"unit": "V",
-	"expr": "filter(\"Analog 1\", 100)" // filters last 100 values from Analog 1
+{
+  "header": "Filter Analog",
+  "unit": "V",
+  "expr": "filter(\"Analog 1\", 100)" // filters last 100 values from Analog 1
 }
 ```
 
 Code:
 ```cpp
-static float filter(const char* fun, float y) {		
-	DataEntry* dat = processor.getDataCstr(fun);
-	if(!dat->name.equals(fun) || y <= 1) return 0;
-	uint8_t len = y;
-	if(len >= GRAPH_LENGTH) len = GRAPH_LENGTH-1; // GRAPH_LENGTH = 128
-	float avg = 0;
-	for(int16_t i = 1; i < len+1; i++) {
-		float val = dat->getGraphPoint(-i); // used to get previous graph points
-		avg += val;
-	//	log_e("Val %5.3f i %3d", val, i);
-	}
-	return avg/len;
+static float filter(const char* fun, float y) {    
+  DataEntry* dat = processor.getDataCstr(fun);
+  if(!dat->name.equals(fun) || y <= 1) return 0;
+  uint8_t len = y;
+  if(len >= GRAPH_LENGTH) len = GRAPH_LENGTH-1; // GRAPH_LENGTH = 128
+  float avg = 0;
+  for(int16_t i = 1; i < len+1; i++) {
+    float val = dat->getGraphPoint(-i); // used to get previous graph points
+    avg += val;
+  //  log_e("Val %5.3f i %3d", val, i);
+  }
+  return avg/len;
 }
 ```
 
@@ -414,9 +414,9 @@ Where x is true (1) or false (0).
 Code:
 ```cpp
 static float buttonPressExpr(float x) {
-	uint8_t b = x < 1 && x > -1 ? 0 : 1;
-	button = (button & ~BUTTON_EXPR) | ((b) & BUTTON_EXPR);
-	return x;
+  uint8_t b = x < 1 && x > -1 ? 0 : 1;
+  button = (button & ~BUTTON_EXPR) | ((b) & BUTTON_EXPR);
+  return x;
 }
 ```
 
@@ -427,19 +427,19 @@ Only for PID maniacs, untested!
 Code:
 ```cpp
 static float pidExpression(float input, float setpoint, float kp, float ki, float kd) {
-	static uint8_t pidSet = 0;
-	if(setpoint < 1) {
-		pidOutput = 0;
-	} else {
-		if(pidSet == 0) {
-			myPID.SetTunings(kp, ki, kd);
-			pidSet = 1;
-		}
-		pidInput = input;
-		pidSetpoint = setpoint;
-		myPID.Compute();
-	}
-	setPwm(pidOutput);
-	return pidOutput;
+  static uint8_t pidSet = 0;
+  if(setpoint < 1) {
+    pidOutput = 0;
+  } else {
+    if(pidSet == 0) {
+      myPID.SetTunings(kp, ki, kd);
+      pidSet = 1;
+    }
+    pidInput = input;
+    pidSetpoint = setpoint;
+    myPID.Compute();
+  }
+  setPwm(pidOutput);
+  return pidOutput;
 }
 ```
