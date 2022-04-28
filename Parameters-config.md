@@ -137,4 +137,304 @@ You can use boolean operators such as ``||, &&, ==, >, >=, <, <=`` o bitwise log
 ## Functions
 We can use ``functions()`` with different names inside expressions which allows us to basically program our device on higher level. This is basics of functional programming and more and more functions will be added in future.
 
-### 
+Use ```"eventsPerSecond": 15``` to set how often to call function.
+
+### clip(x)
+
+Clips ``x`` value to the maximum of 99 - used with Economy gauge:
+
+
+
+```json
+{
+	"header": "Economy",
+	"unit": "l/100km",
+	"expr": "clip(100*x/(y+0.1))",
+//	"expr": "clip(282.481*y/100*(x+0.1))", // MPG
+	"x": "Fuel usage",
+	"y": "Speed" // remember to add "mul": 0.621371, to speed calculation!
+}
+```
+
+Code:
+```cpp
+static float clip(float x) {		
+	return x > 99 ? 99.0 : x;
+}
+```
+
+### avg(parameter name, x, y)
+
+Feature allowing us to convert l/100km and speed reading into average economy. Resets with min/max trigger.
+Example:
+```json
+{
+	"header": "Econ avg 1",
+	"unit": "l/100km",
+	"expr": "avg(\"Econ avg 1\",x, y)", // We point to store AVG calculations inside same parameter as declared
+	"x": "Economy",
+	"y": "Speed",
+	"avgLen": 20.0 // This sets 20km of last gathered data
+}
+```
+
+Code:
+```cpp
+static float avg(const char* fun, float x, float y) {
+	// Search for named parameter to store AVG data in
+	DataEntry* dat = processor.getDataCstr(fun);
+	if(!dat->name.equals(fun)) return 0;
+	if(y == 0) return dat->average;
+	
+	float distance = y/(3600*dat->eventsPerSecond);
+	// Using min/max reset we can trigger reset on this AVG calculations too!
+	if(dat->resetAvg < dat->avgLimit-1) dat->resetAvg += distance;
+	if(dat->resetAvg == 0) dat->resetAvg = 0.001;
+	dat->average = (dat->average*(dat->resetAvg - distance) + distance*x)/dat->resetAvg;
+
+	return dat->average;
+}
+```
+
+### trip(parameter name, x, y)
+Stores trip data, resets with min/max trigger.
+
+Example:
+```json
+{
+	"header": "Trip 1",
+	"unit": "km",
+	"expr": "trip(\"Trip 1\",x)",
+	"x": "Speed"
+},
+```
+
+Code:
+```cpp
+static float trip(const char* fun, float x) {
+	DataEntry* dat = processor.getDataCstr(fun);
+	if(dat == nullptr || !dat->name.equals(fun)) return 0;
+	if(dat->resetAvg == 0) {
+		dat->average = 0;
+		dat->resetAvg += 1;
+	}
+	if(x != 0) {
+		float distance = x/(3600*dat->eventsPerSecond);
+		dat->average += distance;
+	}
+	return dat->average;
+}
+```
+
+### delta(parameter name, x)
+
+Returns change of x per second.
+
+Example:
+```json
+{
+    "header": "RPM Delta",
+    "unit": "change/s",
+    "expr": "delta(\"RPM Delta\", x)",
+    "x": "Engine Speed",
+    "eventsPerSecond": 2 // so it's only called once every 0.5 seconds
+}
+
+Code:
+```cpp
+static float delta(const char* fun, float x) {
+	DataEntry* dat = processor.getDataCstr(fun);
+	if(dat == nullptr || !dat->name.equals(fun)) return 0;
+	uint32_t nowMillis = millis();
+	float timeDifference = ((nowMillis - dat->resetAvg)/1000);
+	float xDifference = x - dat->average;
+	if(xDifference != 0 && timeDifference != 0) {
+		dat->avgLimit = xDifference/timeDifference; 
+		dat->average = x;
+		dat->resetAvg = nowMillis;
+	}
+	return dat->avgLimit;
+}
+```
+
+
+### getMillis()
+
+Will be changed for sure, but you can get current milliseconds since first calling this parameter.
+
+Code:
+```cpp
+static float getMillis() {
+	static uint32_t startTime = millis();
+	return millis() - startTime;
+}
+```
+
+### lutTable(parameter name, x)
+
+It takes parameter where ``lutTable`` is stored (usually same parameter) and returns it's ``"lutTable"`` value.
+
+Example:
+```json
+{
+    "header": "Oil temperature",
+    "unit": "°C",
+    "expr": "lutTable(\"Oil temperature\", x)",
+    "x": "Analog 5",
+    "lutTable": [       // for 4700 OHM pullup                 
+        { "x":    0.05306    ,    "y":    140    },
+        { "x":    0.06607    ,    "y":    130    },
+        { "x":    0.08284    ,    "y":    120    },
+        { "x":    0.10493    ,    "y":    110    },
+        { "x":    0.13426    ,    "y":    100    },
+        { "x":    0.17339    ,    "y":    90    },
+        { "x":    0.22594    ,    "y":    80    },
+        { "x":    0.29684    ,    "y":    70    },
+        { "x":    0.39251    ,    "y":    60    },
+        { "x":    0.52052    ,    "y":    50    },
+        { "x":    0.69177    ,    "y":    40    },
+        { "x":    0.91302    ,    "y":    30    },
+        { "x":    1.18953    ,    "y":    20    },
+        { "x":    1.51622    ,    "y":    10    },
+        { "x":    1.87423    ,    "y":    0    },
+        { "x":    2.23196    ,    "y":    -10    },
+        { "x":    2.55412    ,    "y":    -20    },
+        { "x":    2.81477    ,    "y":    -30    },
+        { "x":    3.00526    ,    "y":    -40    }
+    ]                    
+}```
+
+Code:
+```cpp
+static float lutTableExpr(const char* fun, float x) {
+	DataEntry* dat = processor.getDataCstr(fun);
+	if(dat == nullptr || !dat->name.equals(fun) || dat->lutTableSize == 0 || dat->lutTable == nullptr) return 0;
+
+	float x1 = 0;
+	float y1 = 0;
+	float x2 = 0;
+	float y2 = 0;
+	float val = 0;
+	if(x <= dat->lutTable[0]) return dat->lutTable[dat->index(0, 1)];
+	else if(x >= dat->lutTable[dat->lutTableSize-1]) return dat->lutTable[dat->index(dat->lutTableSize-1, 1)];
+	for(uint8_t i = 0; i < dat->lutTableSize-1; i++) {
+		val = dat->lutTable[i];
+		if(x > val) {
+			x1 = dat->lutTable[i];
+			y1 = dat->lutTable[dat->index(i, 1)];
+			x2 = dat->lutTable[i+1];
+			y2 = dat->lutTable[dat->index(i+1, 1)];
+		}
+	}
+
+	if(x1 == x2) return y1;
+
+	val = y1 + ((x-x1)/(x2-x1))*(y2-y1);
+	return val;
+}
+```
+
+### setBrightness(x)
+
+Where x is % from 0-100 of screen brightness.
+
+Example:
+```json
+"header": "Brightness",
+"expression": lutTable(\"Brightness\", x)
+"x": "Analog 1,
+"lutTable": [   // Used with ~6.6k resistor on Analog 1 input to bring voltage down.       
+    { "x": 0.2, "y": 255 },
+    { "x": 0.3, "y": 60 },
+    { "x": 3.3, "y": 255 }
+]
+```
+
+Code:
+```cpp
+static float brightnessExpr(float x) {
+	if(x >= 98) fadeBrightness = 255;
+	else if( x <= 20) fadeBrightness = 50;
+	else fadeBrightness = x*255/100;
+	return x;
+}
+```
+
+### map(x, in minimum, in maximum, out minimum, out maximum)
+
+Used to map X from in(min-max) to out(min-max)
+
+Code:
+```cpp
+static float mapExpr(float x, float in_min, float in_max, float out_min, float out_max) {
+	if(in_max == in_min) in_max += 0.01;
+	return ((x - in_min) * (out_max - out_min) / (in_max - in_min) + out_min);
+}
+```
+
+### filter(desired parameter name, y)
+Returns filtered last y values from chosen parameter, up to 128. Can't be used from value that already uses avg().
+
+Example:
+```
+ {
+	"header": "Filter Analog",
+	"unit": "V",
+	"expr": "filter(\"Analog 1\", 100)" // filters last 100 values from Analog 1
+}
+```
+
+Code:
+```cpp
+static float filter(const char* fun, float y) {		
+	DataEntry* dat = processor.getDataCstr(fun);
+	if(!dat->name.equals(fun) || y <= 1) return 0;
+	uint8_t len = y;
+	if(len >= GRAPH_LENGTH) len = GRAPH_LENGTH-1; // GRAPH_LENGTH = 128
+	float avg = 0;
+	for(int16_t i = 1; i < len+1; i++) {
+		float val = dat->getGraphPoint(-i); // used to get previous graph points
+		avg += val;
+	//	log_e("Val %5.3f i %3d", val, i);
+	}
+	return avg/len;
+}
+```
+
+## Experimental functions
+### buttonPressexpr(x)
+
+Where x is true (1) or false (0).
+
+Code:
+```cpp
+static float buttonPressExpr(float x) {
+	uint8_t b = x < 1 && x > -1 ? 0 : 1;
+	button = (button & ~BUTTON_EXPR) | ((b) & BUTTON_EXPR);
+	return x;
+}
+```
+
+### pid(x, setpoint, kp, ki, kd)
+
+Only for PID maniacs, untested!
+
+Code:
+```cpp
+static float pidExpression(float input, float setpoint, float kp, float ki, float kd) {
+	static uint8_t pidSet = 0;
+	if(setpoint < 1) {
+		pidOutput = 0;
+	} else {
+		if(pidSet == 0) {
+			myPID.SetTunings(kp, ki, kd);
+			pidSet = 1;
+		}
+		pidInput = input;
+		pidSetpoint = setpoint;
+		myPID.Compute();
+	}
+	setPwm(pidOutput);
+	return pidOutput;
+}
+```
