@@ -39,7 +39,7 @@ First you need to set proper ``"address"`` in main config - this will be the add
 			"header": "Coolant Temp",
 			"unit": "°C",
 			"offset": 16, // as you see byte we are after is at position 16
-"length": 1, // parameter is 1 byte wide
+			"length": 1, // parameter is 1 byte wide
 			"mul": 0.75, // in this example 
 			"add": -48
 		},
@@ -276,13 +276,15 @@ static float getMillis() {
 
 It takes parameter where ``lutTable`` is stored (usually same parameter) and returns it's ``"lutTable"`` value.
 
+For [Bosch PST-F1](https://www.bosch-motorsport.com/content/downloads/Raceparts/Resources/pdf/Data%20Sheet_70496907_Pressure_Sensor_Combined_PST-F_1.pdf) using 3.3v pullup and 4700 OHM resistor.
+
 Example:
 ```json
 {
     "header": "Oil temperature",
     "unit": "°C",
     "expr": "lutTable(\"Oil temperature\", x)",
-    "x": "Analog 5",
+    "x": "Analog 4",
     "lutTable": [       // for 4700 OHM pullup                 
         { "x":    0.05306    ,    "y":    140    },
         { "x":    0.06607    ,    "y":    130    },
