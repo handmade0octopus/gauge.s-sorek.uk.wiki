@@ -47,7 +47,7 @@ White connector on E36 cluster pinout
 
 # Configuration
 ## [Main configuration](main-config)
-## [Parameters configuration](param-config)
+## [Parameters configuration](Parameters-config)
 ## [Configurations for different ECUs (definitions)](https://github.com/handmade0octopus/gauge.s-sorek.uk/tree/master/definitions)
 
 # [Plug-in devices](Plug-in-devices-&-common-sensors)
