@@ -42,8 +42,8 @@ Versions of PCB stating v3.4 and newer don't need external resistor soldering, t
 [![Gauge.S PCB](https://i.imgur.com/QaCNiI1.jpg)](https://youtu.be/v5P81D6qujs)
 
 ### ALWAYS LOOK ON WHAT IT SAYS ON PCB WHEN CONNECTING TO THE CLUSTER NOT AT THE WIRE COLOURS!
-White connector on cluster pinout
-![White connector on cluster](https://github.com/handmade0octopus/gauge.s-sorek.uk/blob/master/documents/E36/cluster_white_connector.jpg?=raw=true)
+White connector on E36 cluster pinout
+![White connector on E36 cluster](https://github.com/handmade0octopus/gauge.s-sorek.uk/blob/master/documents/E36/cluster_white_connector.jpg?=raw=true)
 
 # Configuration
 ## [Main configuration](main-config)
