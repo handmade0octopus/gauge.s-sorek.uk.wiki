@@ -240,6 +240,7 @@ Example:
     "x": "Engine Speed",
     "eventsPerSecond": 2 // so it's only called once every 0.5 seconds
 }
+```
 
 Code:
 ```cpp
