@@ -112,7 +112,8 @@ Example below shows how to calculate fuel usage in litres per hour based off Eng
 	"expr": "(x/60)*(y/1000)*(250/16.6667)*3", // Change 328i 250cc/min to 180cc/min for green injectors 320i/323i/325i, 280cc for 330i
 	"x": "Engine Speed",
 	"y": "Fuel Inj"
-},```
+}
+```
 
 You can use up to three parameters ``"x", "y", "z"`` this way, remember they need to match names on other parameters ``"header"`` name.
 
@@ -302,7 +303,8 @@ Example:
         { "x":    2.81477    ,    "y":    -30    },
         { "x":    3.00526    ,    "y":    -40    }
     ]                    
-}```
+}
+```
 
 Code:
 ```cpp
