@@ -19,7 +19,7 @@ It can be used along ADXL345 accelerometer.
 You can use any sensor of course, but I present here list of tested ones with ready to go commands.
 
 ## Bosch PST-F1
-Bosch PST-F1 is combined oil pressure and oil temperature sensor. It needs 5V to power the internals of pressure sensor so I used single 7805 to run it.
+[Bosch PST-F1](https://www.bosch-motorsport.com/content/downloads/Raceparts/Resources/pdf/Data%20Sheet_70496907_Pressure_Sensor_Combined_PST-F_1.pdf) is combined oil pressure and oil temperature sensor. It needs 5V to power the internals of pressure sensor so I used single 7805 to run it.
 
 Also used 4.7k pullup resistor on Analog 4 to 3.3V level. Unfortunately order than v4.0 versions of Gauge.S requires removing of voltage divider resistors used on the input.
 
