@@ -348,7 +348,7 @@ Example:
 {
     "header": "Brightness",
     "expression": "lutTable(\"Brightness\", x)",
-    "x": "Analog 1,
+    "x": "Analog 1",
     "lutTable": [   // Used with ~6.6k resistor on Analog 1 input to bring voltage down.       
         { "x": 0.2, "y": 255 },
         { "x": 0.3, "y": 60 },
