@@ -421,27 +421,68 @@ static float buttonPressExpr(float x) {
   return x;
 }
 ```
+### setPwm(x)
+Set PWM on EA pin of the device.
 
-### pid(x, setpoint, kp, ki, kd)
+```cpp
+static float setPwm(float input) {
+	static uint16_t currentPwm = 0;
+	uint16_t pwm = (uint16_t) input;
+	if(pwm > 250 || pwm < 10) {
+		ledcDetachPin(ENC_A);
+		currentPwm = 0;
+		if(pwm < 10) digitalWrite(ENC_A, LOW);
+		else {
+			digitalWrite(ENC_A, HIGH);
+			currentPwm = 255;
+		}
+	} else {
+		if(currentPwm == 0 || currentPwm == 255) ledcAttachPin(ENC_A, PID_PWM_CHAN);
+		currentPwm = pwm;
+		ledcWrite(PID_PWM_CHAN, currentPwm);
+	}
+	return currentPwm;
+}
+```
 
-Only for PID maniacs, untested!
+### pidControl(x, setpoint, kp, ki, kd, dir)
+
+pidControlE is alternative using P_ON_E instead P_ON_M - proportional on measurment, read [author blog to learn more](http://brettbeauregard.com/blog/2017/06/introducing-proportional-on-measurement/) <==
+
+It sets PWM on EA chip using `setPwm` function.
 
 Code:
 ```cpp
-static float pidExpression(float input, float setpoint, float kp, float ki, float kd) {
-  static uint8_t pidSet = 0;
-  if(setpoint < 1) {
-    pidOutput = 0;
-  } else {
-    if(pidSet == 0) {
-      myPID.SetTunings(kp, ki, kd);
-      pidSet = 1;
-    }
-    pidInput = input;
-    pidSetpoint = setpoint;
-    myPID.Compute();
-  }
-  setPwm(pidOutput);
-  return pidOutput;
+static float pidExpression(float input, float setpoint, float kp, float ki, float kd, float dir) {
+	return pidExpr(input, setpoint, kp, ki, kd, dir, P_ON_M);
+}
+
+static float pidExpressionE(float input, float setpoint, float kp, float ki, float kd, float dir) {
+	return pidExpr(input, setpoint, kp, ki, kd, dir, P_ON_E);
+}
+
+static float pidExpr(float input, float setpoint, float kp, float ki, float kd, float dir, int32_t pon) {
+	static uint8_t pidSet = 0;
+	uint32_t currentTime = millis();
+	static uint32_t lastTime = currentTime;
+	if(setpoint < 0.1) {
+		pidOutput = 0;
+	} else {
+		if(true || pidSet == 0) {
+			myPID.SetTunings(kp, ki, kd, pon);
+			pidSet = 1;
+			myPID.SetControllerDirection(dir >= 0 ? 0 : 1);
+		}
+		pidInput = input;
+		pidSetpoint = setpoint;
+		myPID.SetSampleTime(currentTime-lastTime);
+		lastTime = currentTime;
+		myPID.Compute();
+		#if DEBUG > 6
+		log_e("Input %5.2f, Setpoint %5.2f, Output %5.2f", pidInput, pidSetpoint, pidOutput);
+		#endif
+	}
+	setPwm(pidOutput);
+	return pidOutput;
 }
 ```
