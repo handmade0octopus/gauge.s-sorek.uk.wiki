@@ -38,12 +38,12 @@ Please mind for 4.0v PCBs and newer only A1-A2 pins will be 0-5v tolerant and A3
 * EB - in most cases it's GPS RX pin for reading external GPS unit
 * SCL, SDA - those pins are used for I2C bus, used for external Accelerometer ADXL345 or smaller I2C screen on E46 cluster
 
+# Car specific
+## [E36](e36-car)
+## [E39/E46](e39-e46-car)
 Versions of PCB stating v3.4 and newer don't need external resistor soldering, they also have different cables so look at markings at PCB "EC" means button.
 [![Gauge.S PCB](https://i.imgur.com/QaCNiI1.jpg)](https://youtu.be/v5P81D6qujs)
 
-### ALWAYS LOOK ON WHAT IT SAYS ON PCB WHEN CONNECTING TO THE CLUSTER NOT AT THE WIRE COLOURS!
-White connector on E36 cluster pinout
-![White connector on E36 cluster](https://github.com/handmade0octopus/gauge.s-sorek.uk/blob/master/documents/E36/cluster_white_connector.jpg?=raw=true)
 
 # Configuration
 ## [Main configuration](main-config)
