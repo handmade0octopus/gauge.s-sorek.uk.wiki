@@ -74,7 +74,15 @@ You can setup auto Dropbox/FTP upload. If you connect to internet and it spots a
 ```
 
 ### Auto update Gauge.S FW
-After connecting to internet Gauge.S will try to auto-update based on your hardware. This is available from 1.4v only so you need to update manually before doing that. If you want to test newest beta firmware set ``"beta": true" to opt in!
+After connecting to internet Gauge.S will try to auto-update based on your hardware. This is available from 1.4v only so you need to update manually before doing that. If you want to test newest beta firmware set ``"beta": true"`` to opt in!
+
+## Other
+
+Other parameters:
+```json
+"maxLogSpeed": 15, // limits maximum Hz rate for log saving, great for saving size of the log files
+"obdRefresh": 80, // best values for most cars work around 80-200 but some older cars may be only able to do default 20 Hz datarate
+```
 
 
 ## ECU specific settings
