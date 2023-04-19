@@ -8,7 +8,7 @@ After set ``"fadeTime": 60`` (in seconds)  it will go dim with whatever you conf
 ```json
 "brightness": 255, // 0-255 accepted, usually dimed values around 60-100 looks nice
 "fadeTime": 60,
-"lockIt: true",
+"lockIt": true,
 ```
 
 You can set how many rows and columns you have - by default you have 2 rows and 1 column - 2x2 grid works well as 1x1 single parameter displayed, anything above that is totally experimental so use with caution!
