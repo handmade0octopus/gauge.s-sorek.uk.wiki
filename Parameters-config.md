@@ -347,12 +347,12 @@ Example:
 ```json
 {
     "header": "Brightness",
-    "expression": "setBrightness(lutTable(\"Brightness\", x))",
+    "expr": "setBrightness(lutTable(\"Brightness\", x))",
     "x": "Analog 1",
     "lutTable": [   // Used with ~6.6k resistor on Analog 1 input to bring voltage down.       
-        { "x": 0.2, "y": 255 },
-        { "x": 0.3, "y": 60 },
-        { "x": 3.3, "y": 255 }
+        { "x": 0.2, "y": 100 }, // Note E36 uses PWM to control brightness so I recommend also using big (eg. 330uF) capacitor
+        { "x": 0.3, "y":  10 },
+        { "x": 3.3, "y": 100 }
     ]
 }
 ```
