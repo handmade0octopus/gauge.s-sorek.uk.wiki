@@ -409,10 +409,30 @@ static float filter(const char* fun, float y) {
 ```
 
 ## Experimental functions
-### buttonPressexpr(x)
+### buttonPress(x)
 
 Where x is true (1) or false (0).
 
+Example to use CAN cruise control on E46/E39:
+```json
+{
+      "header": "Can button",
+      "canId": "0x329",
+      "offset": 3
+},
+{
+      "header": "Cruise active",
+      "canId": "0x545",
+      "offset": 0
+},
+{
+      "header": "Button press",
+      "unit": "b",
+      "expr": "buttonPress((x & 224) && !(y & 4))",
+      "x": "Can button", // if != 0 then button is active
+      "y": "Cruise active"
+},
+```
 Code:
 ```cpp
 static float buttonPressExpr(float x) {
