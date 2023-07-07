@@ -79,6 +79,43 @@ Here is example how to get RPM data from KData/Megasquirt ECU.
 },
 ```
 
+### CAN retransmission
+
+You can set parameter that will retransmit data to a specified CAN id as per setting below:
+```json
+{
+    "header": "Battery Voltage",
+    "alias": "Battery",
+    "unit": "V",
+    "offset": 59,
+    "mul": 0.10196078,
+    "canFrame": {
+      "canId": 129, // must specify canID
+      "canPoints": [
+        {
+          "expr": "x*10000", // conversion for set X, remember any factor after . will be turncated
+          "x": "Accel X",    // Specify which param to fit in
+          "offset": 3,       // offset to where put data - starts at 0 up to 7 max
+          "length": 3,       // length of the frame
+          "reverseEndianness": false  // default true
+        },
+        {
+          "expr": "x*100",  // You can skip the X then it will use parents name "Battery Voltage" in this example
+          "offset": 0,
+          "length": 2
+        },
+        {
+          "offset": 2 // If you skip whole expression it will evaluate to just X
+           // This is great example of turncation when 14.17 -> 0x0E which equals to 14 (dec)
+          "mul": 100, // It is preferred to to use mul and add for simple stuff for performance reasons
+          "add": 0
+        }
+     ]
+    }
+}```
+
+[Video showing above example.](https://streamable.com/gy38mu)
+
 ## Predefined parameters
 
 Some parameters are pre defined and can be found and accessed.
