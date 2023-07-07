@@ -112,7 +112,8 @@ You can set parameter that will retransmit data to a specified CAN id as per set
         }
      ]
     }
-}```
+}
+```
 
 [Video showing above example.](https://streamable.com/gy38mu)
 
