@@ -10,7 +10,7 @@ If [ADXL345 3-axis accelerometer is used](https://learn.adafruit.com/adxl345-dig
 ## GPS
 Need to connect SCL to RX and EB to TX of [pretty much any GPS module](https://shop.sorek.uk/products/gps-module). Also 3.3v and GND pins to power it up.
 
-On V.KEL TTL module connect
+On V.KEL TTL module connect wires:
 ```
 G -> GND (orange)
 R -> SDA (red)
