@@ -5,10 +5,18 @@ Gauge.S is natively configured with few plug-in devices and sensors.
 All predefined devices supported by Gauge.S are [listed there](Parameters-config#predefined-parameters).
 
 ## Accelerometer
-If [ADXL345 3-axis accelerometer is used](https://learn.adafruit.com/adxl345-digital-accelerometer), only need to connect I2C version SDA, SCL(clock), 3.3V and GND pins to the device.
+If [ADXL345 3-axis accelerometer is used](https://learn.adafruit.com/adxl345-digital-accelerometer), only need to connect I2C version SDA, SCL(clock), 3.3V and GND pins to the device. Note that v4.0 of the boards have this one included!
 
 ## GPS
-Need to connect SCL to RX and EB to TX of [pretty much any GPS module](https://shop.pimoroni.com/products/pa1010d-gps-breakout?variant=32257258881107). Also 3.3v and GND pins to power it up.
+Need to connect SCL to RX and EB to TX of [pretty much any GPS module](https://shop.sorek.uk/products/gps-module). Also 3.3v and GND pins to power it up.
+
+On V.KEL TTL module connect
+```
+G -> GND (orange)
+R -> SDA (red)
+T -> SCL (yellow)
+V -> 3v3 (white)
+```
 
 Set ``"gps": true`` in main config to enable it.
 
