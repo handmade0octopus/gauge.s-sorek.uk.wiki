@@ -466,7 +466,7 @@ Example to use CAN cruise control on E46/E39:
 {
       "header": "Button press",
       "unit": "b",
-      "expr": "buttonPress((x & 224) && !(y & 4))",
+      "expr": "buttonPress((x & 96) && !(y & 4))",
       "x": "Can button", // if != 0 then button is active
       "y": "Cruise active"
 },
