@@ -8,7 +8,7 @@ All predefined devices supported by Gauge.S are [listed there](Parameters-config
 If [ADXL345 3-axis accelerometer is used](https://learn.adafruit.com/adxl345-digital-accelerometer), only need to connect I2C version SDA, SCL(clock), 3.3V and GND pins to the device. Note that v4.0 of the boards have this one included!
 
 ## GPS
-Need to connect SCL to RX and EB to TX of [pretty much any GPS module](https://shop.sorek.uk/products/gps-module). Also 3.3v and GND pins to power it up.
+Need to connect SCL to RX and EB to TX of [pretty much any GPS module](https://shop.sorek.uk/products/gps-module). Also 3.3v and GND pins to power it up. Use I2C header plug.
 
 On V.KEL TTL module connect wires:
 ```
