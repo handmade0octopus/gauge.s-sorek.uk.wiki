@@ -105,7 +105,7 @@ You can set parameter that will retransmit data to a specified CAN id as per set
           "length": 2
         },
         {
-          "offset": 2 // If you skip whole expression it will evaluate to just X
+          "offset": 2, // If you skip whole expression it will evaluate to just X
            // This is great example of turncation when 14.17 -> 0x0E which equals to 14 (dec)
           "mul": 100, // It is preferred to to use mul and add for simple stuff for performance reasons
           "add": 0
