@@ -14,7 +14,7 @@ On V.KEL TTL module connect wires:
 ```
 G -> GND (orange)
 R -> SDA (red)
-T -> SCL (yellow)
+T -> EB  (yellow)
 V -> 3v3 (white)
 ```
 
