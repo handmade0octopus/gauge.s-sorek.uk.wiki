@@ -81,5 +81,6 @@ Here is oil pressure:
         "unit": "kPa",
         "dec": 1,
         "expr": "250*(filter(\"Analog 1\", 10)-0.5)"
+//      "expr": "2.5*(filter(\"Analog 1\", 10)-0.5)" for bar
 },
 ```
