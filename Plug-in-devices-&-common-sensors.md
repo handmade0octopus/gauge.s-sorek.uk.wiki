@@ -60,6 +60,22 @@ Also used 4.7k pullup resistor on Analog 4 to 3.3V level. Unfortunately order th
         { "x":    3.00526    ,    "y":    -40    }
     ]                    
 },
+```
+
+Here is for 1k pullup (v4.3+):
+```json
+{
+	"header": "Oil temp",
+	"unit": "°C",
+	"expr": "-6.2402*x^5 + 54.332*x^4 - 184.54*x^3 + 307.91*x^2 - 291.92*x + 190.48",
+	"dec": 0,
+	"x": "Analog 4",
+	"flashPoint": 115
+},
+```
+
+Here is oil pressure:
+```json
 {
         "header": "Oil pressure",
         "unit": "kPa",
