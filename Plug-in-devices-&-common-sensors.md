@@ -13,7 +13,7 @@ Need to connect SCL to RX and EB to TX of [pretty much any GPS module](https://s
 On V.KEL TTL module connect wires:
 ```
 G -> GND (orange)
-R -> SDA (red)
+R -> SCL (red)
 T -> EB  (yellow)
 V -> 3v3 (white)
 ```
