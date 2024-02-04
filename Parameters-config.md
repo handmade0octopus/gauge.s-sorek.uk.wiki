@@ -180,6 +180,8 @@ We can use ``functions()`` with different names inside expressions which allows 
 
 Use ```"eventsPerSecond": 15``` to set how often to call function.
 
+NOTE: While code for functions is outdated, I decided to leave most of them to show general idea on how you can write your own and submit for me to implement to new versions of firmware.
+
 ### clip(x)
 
 Clips ``x`` value to the maximum of 99 - used with Economy gauge:
@@ -453,33 +455,40 @@ static float filter(const char* fun, float y) {
 
 Where x is true (1) or false (0).
 
-Example to use CAN cruise control on E46/E39:
+Example to use CAN cruise control on E46/E39.
+
+You can pass up to 4 buttons:
+1. Acts as all-in-one button - the same as on-board or EC button.
+2. Confirm/select button.
+3. Right/next button.
+4. Left/previous button.
+
 ```json
 {
-      "header": "Can button",
-      "canId": "0x329",
-      "offset": 3
+	"header": "Can button", //clutch is disengaged when value is odd (last bit)
+	"canId": "0x329",
+	"expr": "(x >> 5)",
+	"offset": 3,
+	"hidden": true,
+	"noLog": true
 },
 {
-      "header": "Cruise active",
-      "canId": "0x545",
-      "offset": 0
+	"header": "Cruise active",
+	"canId": "0x545",
+	"expr": "(x & 8)",
+	"offset": 0,
+	"hidden": true,
+	"noLog": true
 },
 {
-      "header": "Button press",
-      "unit": "b",
-      "expr": "buttonPress((x & 96) && !(y & 4))",
-      "x": "Can button", // if != 0 then button is active
-      "y": "Cruise active"
+	"header": "Button press",
+	"unit": "b",
+	"expr": "buttonPress(0, (x == 2) && !y, (x == 1) && !y, (x == 3) && !y)", //use all buttons on steering wheel
+	"x": "Can button", // if != 0 then button is active
+	"y": "Cruise active",
+	"hidden": true,
+	"noLog": true
 },
-```
-Code:
-```cpp
-static float buttonPressExpr(float x) {
-  uint8_t b = x < 1 && x > -1 ? 0 : 1;
-  button = (button & ~BUTTON_EXPR) | ((b) & BUTTON_EXPR);
-  return x;
-}
 ```
 ### setPwm(x)
 Set PWM on EA pin of the device.
@@ -510,39 +519,3 @@ static float setPwm(float input) {
 pidControlE is alternative using P_ON_E instead P_ON_M - proportional on measurment, read [author blog to learn more](http://brettbeauregard.com/blog/2017/06/introducing-proportional-on-measurement/) <==
 
 It sets PWM on EA chip using `setPwm` function.
-
-Code:
-```cpp
-static float pidExpression(float input, float setpoint, float kp, float ki, float kd, float dir) {
-	return pidExpr(input, setpoint, kp, ki, kd, dir, P_ON_M);
-}
-
-static float pidExpressionE(float input, float setpoint, float kp, float ki, float kd, float dir) {
-	return pidExpr(input, setpoint, kp, ki, kd, dir, P_ON_E);
-}
-
-static float pidExpr(float input, float setpoint, float kp, float ki, float kd, float dir, int32_t pon) {
-	static uint8_t pidSet = 0;
-	uint32_t currentTime = millis();
-	static uint32_t lastTime = currentTime;
-	if(setpoint < 0.1) {
-		pidOutput = 0;
-	} else {
-		if(true || pidSet == 0) {
-			myPID.SetTunings(kp, ki, kd, pon);
-			pidSet = 1;
-			myPID.SetControllerDirection(dir >= 0 ? 0 : 1);
-		}
-		pidInput = input;
-		pidSetpoint = setpoint;
-		myPID.SetSampleTime(currentTime-lastTime);
-		lastTime = currentTime;
-		myPID.Compute();
-		#if DEBUG > 6
-		log_e("Input %5.2f, Setpoint %5.2f, Output %5.2f", pidInput, pidSetpoint, pidOutput);
-		#endif
-	}
-	setPwm(pidOutput);
-	return pidOutput;
-}
-```
