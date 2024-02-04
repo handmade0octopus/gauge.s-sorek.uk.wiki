@@ -1,12 +1,12 @@
 Welcome to the Gauge.S documentation page.
 
 Basic single button controls are as follows:
-* Single press - advance to next parameter.
-* Double press - go back to previous parameter.
-* Long press - change currently active grid screen.
-* Triple press - change currently active grid screen mode.
-* Very long press - enter menu - single/double press to advance/go back, long press to accept, very long press to exit menu.
-* Keep button pressed for 20s - reset device.
+* Single press - advance to next parameter / Next.
+* Double press - go back to previous parameter / Previous.
+* Long press - edit chosen parameter / Confirm.
+* Triple press - grid change mode / Back.
+* Very long press - enter menu / Exit.
+* Keep button pressed for 10s - reset device.
 
 Please watch video before using this Repository:
 
@@ -31,14 +31,14 @@ All pins are marked on PCB, here is list of PCB pins with their respective name 
 ## Analog pins
 * A1 - A4 - those pins are 0-5v tolerant pins used along with voltage divider consisting of 1k Ω input and 2.2k Ω resistor combo.
 
-Please mind for 4.0v PCBs and newer only A1-A2 pins will be 0-5v tolerant and A3-A4 pins will be 0-3.3v tolerant with 4.7k Ω pullup perfect to use with various temperature sensors.
+Please mind for 4.0v PCBs and newer only A1-A2 pins will be 0-5v tolerant and A3-A4 pins will be 0-3.3v tolerant with 4.7kΩ (1kΩ for v4.3 and forward) pullup perfect to use with various temperature sensors.
 
 ## Extra pins
 * EA - special IO pin, it's usage is explained in configuration section
 * EB - in most cases it's GPS RX pin for reading external GPS unit
 * SCL, SDA - those pins are used for I2C bus, used for external Accelerometer ADXL345 or smaller I2C screen on E46 cluster
 
-Versions of PCB stating v3.4 and newer don't need external resistor soldering, they also have different cables so look at markings at PCB "EC" means button.
+Versions of PCB stating +v3.4 and newer don't need external resistor soldering, they also have different cables so look at markings at PCB "EC" means button.
 [![Gauge.S PCB](https://i.imgur.com/QaCNiI1.jpg)](https://youtu.be/v5P81D6qujs)
 
 ### ALWAYS LOOK ON WHAT IT SAYS ON PCB WHEN CONNECTING TO THE CLUSTER NOT AT THE WIRE COLOURS!
