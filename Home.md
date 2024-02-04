@@ -42,15 +42,3 @@ Versions of PCB stating +v3.4 and newer don't need external resistor soldering, 
 [![Gauge.S PCB](https://i.imgur.com/QaCNiI1.jpg)](https://youtu.be/v5P81D6qujs)
 
 ### ALWAYS LOOK ON WHAT IT SAYS ON PCB WHEN CONNECTING TO THE CLUSTER NOT AT THE WIRE COLOURS!
-
-# Car specific
-## [E36](wiki/e36)
-## [E39/E46](wiki/e39-e46)
-
-
-# Configuration
-## [Main configuration](wiki/main-config)
-## [Parameters configuration](wiki/Parameters-config)
-## [Configurations for different ECUs (definitions)](https://github.com/handmade0octopus/gauge.s-sorek.uk/tree/master/definitions)
-
-# [Plug-in devices](Plug-in-devices-&-common-sensors)
