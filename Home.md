@@ -106,4 +106,4 @@ Numbered from top, ON when switched to left
 | Dip 7     | 510Ω pullup to +12V rail for EA MOSFET line                           |
 | Dip 8     | 120Ω between CAN High and CAN Low                                     |
 
-### ALWAYS LOOK ON WHAT IT SAYS ON PCB WHEN CONNECTING TO THE CLUSTER NOT AT THE WIRE COLOURS!
+# ALWAYS LOOK ON WHAT IT SAYS ON PCB WHEN CONNECTING TO THE CLUSTER NOT AT THE WIRE COLOURS!
