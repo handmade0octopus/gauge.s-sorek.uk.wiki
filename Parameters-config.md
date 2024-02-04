@@ -143,6 +143,8 @@ Expressions are special math functions that let you calculate data in more compl
 
 Example below shows how to calculate fuel usage in litres per hour based off Engine Speed and Fuel Injector time in milliseconds.
 
+**NOTE**: From v2.0 version of FW if you do not specify X it will assume to use parameter value (after `mul` and `add`) to do calculations making it easier and saving to create extra parameters to do the job.
+
 ```json
 {
   "header": "Fuel usage",
