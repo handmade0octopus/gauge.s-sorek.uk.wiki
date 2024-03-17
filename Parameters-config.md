@@ -319,7 +319,7 @@ static float mapExpr(float x, float in_min, float in_max, float out_min, float o
 Returns filtered last y values from chosen parameter, up to 128. Can't be used from value that already uses avg().
 
 Example:
-```
+```json
 {
   "header": "Filter Analog",
   "unit": "V",
@@ -371,14 +371,14 @@ You can pass up to 4 buttons:
 Set PWM on EA pin of the device.
 
 ```json
-"expr": setPwm(x)
+"expr": "setPwm(x)"
 ```
 
 ### setPwms(channel, value, frequency)
 Channel 0 is pin EA, channel 1 is pin EE.
 
 ```json
-"expr": setPwm(0, x, 1000) // range from 40 to 4000, although it's best not to change default frequency of 400 Hz
+"expr": "setPwms(0, x, 1000)" // range from 40 to 4000, although it's best not to change default frequency of 400 Hz
 ```
 
 ### pidControl(input, setpoint, pon, dir, frequency, kp, ki, kd)
@@ -391,7 +391,7 @@ dir - set to 1 to change direction of PID to reverse
 frequency - best not to change from standard 400 Hz
 
 ```json
-"expr": pidControl(x, y, 1, 0, 400, 0.5, 3.0, 0.01)
+"expr": "pidControl(x, y, 1, 0, 400, 0.5, 3.0, 0.01)"
 ```
 
 Use pidControl2 on V5.0 to control second output pin EE.
