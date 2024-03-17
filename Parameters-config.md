@@ -69,15 +69,18 @@ CAN bus is available and is very easy to use. Most of same rules apply to CAN as
 
 Here is example how to get RPM data from KData/Megasquirt ECU.
 ```json
-{
-  "header": "Engine Speed",
-  "unit": "RPM",
-  "canId": 1520,
-  "offset": 6,
-  "length": 2,
-  "max": 7000,
-  "dec": 0
-},
+"canSpeed": 500, // default
+"ecuparam": [
+    {
+        "header": "Engine Speed",
+        "unit": "RPM",
+        "canId": 1520, // can also be "0x5F0"
+        "offset": 6,
+        "length": 2,
+        "max": 7000,
+        "dec": 0
+    }
+]
 ```
 
 ### CAN retransmission
