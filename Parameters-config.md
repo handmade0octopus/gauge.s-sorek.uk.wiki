@@ -183,11 +183,9 @@ Use ```"eventsPerSecond": 15``` to set how often to call function.
 
 NOTE: While code for functions is outdated, I decided to leave most of them to show general idea on how you can write your own and submit for me to implement to new versions of firmware.
 
-### clip(x)
+### clip(x, y)
 
-Clips ``x`` value to the maximum of 99 - used with Economy gauge:
-
-
+Clips ``x`` value to the maximum of ``y`` while second parameter defaults to 99 - used with Economy gauge:
 
 ```json
 {
@@ -200,12 +198,6 @@ Clips ``x`` value to the maximum of 99 - used with Economy gauge:
 }
 ```
 
-Code:
-```cpp
-static float clip(float x) {    
-  return x > 99 ? 99.0 : x;
-}
-```
 
 ### avg(parameter name, x, y)
 
@@ -222,23 +214,6 @@ Example:
 }
 ```
 
-Code:
-```cpp
-static float avg(const char* fun, float x, float y) {
-  // Search for named parameter to store AVG data in
-  DataEntry* dat = processor.getDataCstr(fun);
-  if(!dat->name.equals(fun)) return 0;
-  if(y == 0) return dat->average;
-  
-  float distance = y/(3600*dat->eventsPerSecond);
-  // Using min/max reset we can trigger reset on this AVG calculations too!
-  if(dat->resetAvg < dat->avgLimit-1) dat->resetAvg += distance;
-  if(dat->resetAvg == 0) dat->resetAvg = 0.001;
-  dat->average = (dat->average*(dat->resetAvg - distance) + distance*x)/dat->resetAvg;
-
-  return dat->average;
-}
-```
 
 ### trip(parameter name, x, y)
 Stores trip data, resets with min/max trigger.
@@ -253,22 +228,6 @@ Example:
 },
 ```
 
-Code:
-```cpp
-static float trip(const char* fun, float x) {
-  DataEntry* dat = processor.getDataCstr(fun);
-  if(dat == nullptr || !dat->name.equals(fun)) return 0;
-  if(dat->resetAvg == 0) {
-    dat->average = 0;
-    dat->resetAvg += 1;
-  }
-  if(x != 0) {
-    float distance = x/(3600*dat->eventsPerSecond);
-    dat->average += distance;
-  }
-  return dat->average;
-}
-```
 
 ### delta(parameter name, x)
 
@@ -285,35 +244,7 @@ Example:
 }
 ```
 
-Code:
-```cpp
-static float delta(const char* fun, float x) {
-  DataEntry* dat = processor.getDataCstr(fun);
-  if(dat == nullptr || !dat->name.equals(fun)) return 0;
-  uint32_t nowMillis = millis();
-  float timeDifference = ((nowMillis - dat->resetAvg)/1000);
-  float xDifference = x - dat->average;
-  if(xDifference != 0 && timeDifference != 0) {
-    dat->avgLimit = xDifference/timeDifference; 
-    dat->average = x;
-    dat->resetAvg = nowMillis;
-  }
-  return dat->avgLimit;
-}
-```
 
-
-### getMillis()
-
-Will be changed for sure, but you can get current milliseconds since first calling this parameter.
-
-Code:
-```cpp
-static float getMillis() {
-  static uint32_t startTime = millis();
-  return millis() - startTime;
-}
-```
 
 ### lutTable(parameter name, x)
 
@@ -352,35 +283,6 @@ Example:
 }
 ```
 
-Code:
-```cpp
-static float lutTableExpr(const char* fun, float x) {
-  DataEntry* dat = processor.getDataCstr(fun);
-  if(dat == nullptr || !dat->name.equals(fun) || dat->lutTableSize == 0 || dat->lutTable == nullptr) return 0;
-
-  float x1 = 0;
-  float y1 = 0;
-  float x2 = 0;
-  float y2 = 0;
-  float val = 0;
-  if(x <= dat->lutTable[0]) return dat->lutTable[dat->index(0, 1)];
-  else if(x >= dat->lutTable[dat->lutTableSize-1]) return dat->lutTable[dat->index(dat->lutTableSize-1, 1)];
-  for(uint8_t i = 0; i < dat->lutTableSize-1; i++) {
-    val = dat->lutTable[i];
-    if(x > val) {
-      x1 = dat->lutTable[i];
-      y1 = dat->lutTable[dat->index(i, 1)];
-      x2 = dat->lutTable[i+1];
-      y2 = dat->lutTable[dat->index(i+1, 1)];
-    }
-  }
-
-  if(x1 == x2) return y1;
-
-  val = y1 + ((x-x1)/(x2-x1))*(y2-y1);
-  return val;
-}
-```
 
 ### setBrightness(x)
 
@@ -400,15 +302,6 @@ Example:
 }
 ```
 
-Code:
-```cpp
-static float brightnessExpr(float x) {
-  if(x >= 98) fadeBrightness = 255;
-  else if( x <= 20) fadeBrightness = 50;
-  else fadeBrightness = x*255/100;
-  return x;
-}
-```
 
 ### map(x, in minimum, in maximum, out minimum, out maximum)
 
@@ -431,23 +324,6 @@ Example:
   "header": "Filter Analog",
   "unit": "V",
   "expr": "filter(\"Analog 1\", 100)" // filters last 100 values from Analog 1
-}
-```
-
-Code:
-```cpp
-static float filter(const char* fun, float y) {    
-  DataEntry* dat = processor.getDataCstr(fun);
-  if(!dat->name.equals(fun) || y <= 1) return 0;
-  uint8_t len = y;
-  if(len >= GRAPH_LENGTH) len = GRAPH_LENGTH-1; // GRAPH_LENGTH = 128
-  float avg = 0;
-  for(int16_t i = 1; i < len+1; i++) {
-    float val = dat->getGraphPoint(-i); // used to get previous graph points
-    avg += val;
-  //  log_e("Val %5.3f i %3d", val, i);
-  }
-  return avg/len;
 }
 ```
 
@@ -494,29 +370,28 @@ You can pass up to 4 buttons:
 ### setPwm(x)
 Set PWM on EA pin of the device.
 
-```cpp
-static float setPwm(float input) {
-	static uint16_t currentPwm = 0;
-	uint16_t pwm = (uint16_t) input;
-	if(pwm > 250 || pwm < 10) {
-		ledcDetachPin(ENC_A);
-		currentPwm = 0;
-		if(pwm < 10) digitalWrite(ENC_A, LOW);
-		else {
-			digitalWrite(ENC_A, HIGH);
-			currentPwm = 255;
-		}
-	} else {
-		if(currentPwm == 0 || currentPwm == 255) ledcAttachPin(ENC_A, PID_PWM_CHAN);
-		currentPwm = pwm;
-		ledcWrite(PID_PWM_CHAN, currentPwm);
-	}
-	return currentPwm;
-}
+```json
+"expr": setPwm(x)
 ```
 
-### pidControl(x, setpoint, kp, ki, kd, dir)
+### setPwms(channel, value, frequency)
+Channel 0 is pin EA, channel 1 is pin EE.
 
-pidControlE is alternative using P_ON_E instead P_ON_M - proportional on measurment, read [author blog to learn more](http://brettbeauregard.com/blog/2017/06/introducing-proportional-on-measurement/) <==
+```json
+"expr": setPwm(0, x, 1000) // range from 40 to 4000, although it's best not to change default frequency of 400 Hz
+```
 
-It sets PWM on EA chip using `setPwm` function.
+### pidControl(input, setpoint, pon, dir, frequency, kp, ki, kd)
+
+Lets you control PWM output with PID controller. Returns actual PWM value.
+
+
+pon - lets you change proportional or measurement or proportional on error.
+dir - set to 1 to change direction of PID to reverse
+frequency - best not to change from standard 400 Hz
+
+```json
+"expr": pidControl(x, y, 1, 0, 400, 0.5, 3.0, 0.01)
+```
+
+Use pidControl2 on V5.0 to control second output pin EE.
