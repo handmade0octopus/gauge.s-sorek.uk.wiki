@@ -387,7 +387,9 @@ Lets you control PWM output with PID controller. Returns actual PWM value.
 
 
 pon - lets you change proportional or measurement or proportional on error.
+
 dir - set to 1 to change direction of PID to reverse
+
 frequency - best not to change from standard 400 Hz
 
 ```json
