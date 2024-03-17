@@ -34,6 +34,7 @@ First you need to set proper ``"address"`` in main config - this will be the add
 
 ```json
 "address": ["0x12", "0x05", "0x0B", "0xB0", "0xAC"],
+"forceKwp": false, // lets you chose KWP protocol if your ECU requires it
 "ecuparam": [
     {
       "header": "Coolant Temp",
