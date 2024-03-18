@@ -330,7 +330,6 @@ Example:
 }
 ```
 
-## Experimental functions
 ### buttonPress(x)
 
 Where x is true (1) or false (0).
