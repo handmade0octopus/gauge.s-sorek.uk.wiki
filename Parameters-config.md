@@ -297,7 +297,7 @@ Example:
     "header": "Brightness",
     "expr": "setBrightness(lutTable(\"Brightness\", x))",
     "x": "Analog 1",
-    "lutTable": [   // Used with ~6.6k resistor on Analog 1 input to bring voltage down.       
+    "lutTable": [   // Used with ~6.6k resistor + at least 100uF capacitor (as it's PWM) on Analog 1 input to bring voltage down.       
         { "x": 0.2, "y": 100 }, // Note E36 uses PWM to control brightness so I recommend also using big (eg. 330uF) capacitor
         { "x": 0.3, "y":  10 },
         { "x": 3.3, "y": 100 }
