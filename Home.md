@@ -97,13 +97,13 @@ Numbered from top, ON when switched to left
 ### Dipswitch configuration
 | Dipswitch | Desciption                                                            |
 | ---       | ---                                                                   |
-| Dip 1     | 2.2kΩ pulldown for A6 (if set by itself makes pin 5V tolerant)        |
-| Dip 2     | 220Ω pulldown to 3v3 for A6 (if set by itself makes pin 18V tolerant) |
-| Dip 3     | 1.0kΩ pullup to 3v3 for A7 (before 1k inline resistor)                |
-| Dip 4     | 2.2kΩ pulldown for A7 (if set by itself makes pin 5V tolerant)        |
-| Dip 5     | 220Ω pulldown to 3v3 for A7 (if set by itself makes pin 18V tolerant) |
+| Dip 8     | 2.2kΩ pulldown for A6 (if set by itself makes pin 5V tolerant)        |
+| Dip 7     | 220Ω pulldown to 3v3 for A6 (if set by itself makes pin 18V tolerant) |
 | Dip 6     | 1.0kΩ pullup to 3v3 for A7 (before 1k inline resistor)                |
-| Dip 7     | 510Ω pullup to +12V rail for EA MOSFET line                           |
-| Dip 8     | 120Ω between CAN High and CAN Low                                     |
+| Dip 5     | 2.2kΩ pulldown for A7 (if set by itself makes pin 5V tolerant)        |
+| Dip 4     | 220Ω pulldown to 3v3 for A7 (if set by itself makes pin 18V tolerant) |
+| Dip 3     | 1.0kΩ pullup to 3v3 for A7 (before 1k inline resistor)                |
+| Dip 2     | 510Ω pullup to +12V rail for EA MOSFET line                           |
+| Dip 1     | 120Ω between CAN High and CAN Low                                     |
 
 # ALWAYS LOOK ON WHAT IT SAYS ON PCB WHEN CONNECTING TO THE CAR NOT AT THE WIRE COLOURS!
