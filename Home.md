@@ -99,7 +99,7 @@ Numbered from top, ON when switched to left
 | ---       | ---                                                                   |
 | Dip 8     | 2.2kΩ pulldown for A6 (if set by itself makes pin 5V tolerant)        |
 | Dip 7     | 220Ω pulldown to 3v3 for A6 (if set by itself makes pin 18V tolerant) |
-| Dip 6     | 1.0kΩ pullup to 3v3 for A7 (before 1k inline resistor)                |
+| Dip 6     | 1.0kΩ pullup to 3v3 for A6 (before 1k inline resistor)                |
 | Dip 5     | 2.2kΩ pulldown for A7 (if set by itself makes pin 5V tolerant)        |
 | Dip 4     | 220Ω pulldown to 3v3 for A7 (if set by itself makes pin 18V tolerant) |
 | Dip 3     | 1.0kΩ pullup to 3v3 for A7 (before 1k inline resistor)                |
