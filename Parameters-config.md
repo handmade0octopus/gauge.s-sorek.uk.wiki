@@ -131,6 +131,7 @@ Accelerometer once connected (provided it's I2C ADXL345) will be shown automatic
 
 | Parameter name | Description |
 | ----------- | ----------- |
+| Seconds | Get seconds since boot |
 | Accel X | Acceleration in G |
 | Accel Y | Acceleration in G |
 | Accel Z | Acceleration in G |
@@ -161,6 +162,20 @@ Example below shows how to calculate fuel usage in litres per hour based off Eng
 
 You can use up to three parameters ``"x", "y", "z"`` this way, remember they need to match names on other parameters ``"header"`` name.
 
+From version v2.20 you can use {param name} to get any value inside without having to define `x`, `y`, `z`.
+
+## On screen warnings
+Outside of classic screen flashing you can now use warnings that will display what caused the warning. Here is example:
+```json
+{
+    "header": "Battery",
+    "unit": "V",
+    "expr": "{Input V}",
+    "warningString": "VOLTAGE TOO DAMN HIGH!",
+    "warningPoint": 15.0
+}
+
+[Our friend made great video how you can use them](https://www.instagram.com/p/DGMvYj1pMrg/) <==
 
 ### Boolean & bitwise logic
 You can use boolean operators such as ``||, &&, ==, >, >=, <, <=`` o bitwise logic operators ``|, &, >>, <<, ^`` to get parameters to act in certain way. For example the one below will flash screen with warning when we exceed 3000 RPM when engine is colder than 80°C.
@@ -185,6 +200,8 @@ We can use ``functions()`` with different names inside expressions which allows 
 Use ```"eventsPerSecond": 15``` to set how often to call function.
 
 NOTE: While code for functions is outdated, I decided to leave most of them to show general idea on how you can write your own and submit for me to implement to new versions of firmware.
+
+From version v2.20 onwards you can use `'` instead of `\"` to make functions with strings easier to work.
 
 ### clip(x, y)
 
@@ -399,3 +416,56 @@ frequency - best not to change from standard 400 Hz
 ```
 
 Use pidControl2 on V5.0 to control second output pin EE.
+
+### delta('name', x)
+Calculates delta change over 1s.
+
+### signed(x, bit_type)
+Default bit_type is 1, you can convert 2 byte or 1 byte to signed value from first value.
+
+### sleep(bool)
+You can put device to sleep manually when it goes true.
+
+If CAN bus is constantly running, you can use wakup code in `settings.json`:
+```json
+{
+ "config": {
+    // 0x2600 is bit shift >> by 1 and looks for CAN frame 0x130
+    "wakeupCode": "0x2600FFFF", // last two bytes are first and second byte of payload
+    "wakeupMask": "0x2600FEFF", // In this example we are looking at single bit to check if car ignition is on
+    // This way device will stay in deep sleep as long as there is no communication
+    "sleepTime": 30 // default 0 - disabled, after 30s of inactivity (no button, no responses) device will go to sleep
+ }
+}
+
+## fundata.json
+### getData(name, index) setData(name, index)
+There is additional file that can be sideloaded that lets you define constants and variables - it greatly increases performance and memory usage of the system.
+
+Here is example use, although while it ~~may~~ will probably change in future, you can write your own code. Planned features for this are also printing directly to screen and using separate buttons and menu options to trigger/toggle them.
+
+Example:
+```json
+// fundata.json
+{
+ "funData": [
+  { // Lets you get 0 to 100 kph time, only updates faster times, resets on reboot
+   "name": "0_100kph", 
+   "values": [100, 999, 0], //normal floating point values
+   "expr": [ // functions that will be done in order
+       "{Speed} < 1 ? x2 = {Seconds} : 0", // x0-xN is way to addres values as in  array
+       "x = ({Seconds} - x2)", // We can now use {} to address parameters; x, y, z can be used as local temporary variables
+       "({Speed} > x0 && x < x1) ? x1 = x : 0" // we can set values in array also
+   ]
+  }
+ ]
+}
+```
+
+Then in `config.json` you can use this to display best time:
+```json
+{
+  "header": "0 to 100 time",       // Display best 0-100 kph
+  "expr": "getData('0_100kph', 1)" // second parameter is index of the array starting from 0
+}
+```
