@@ -197,7 +197,7 @@ You can use boolean operators such as ``||, &&, ==, >, >=, <, <=`` o bitwise log
 ## Functions
 We can use ``functions()`` with different names inside expressions which allows us to basically program our device on higher level. This is basics of functional programming and more and more functions will be added in future.
 
-Use ```"eventsPerSecond": 15``` to set how often to call function.
+Use ```"eventsPerSecond": 15``` to set how often to call function. From fw v2.20 you can use floating point to get slower responses than 1.
 
 NOTE: While code for functions is outdated, I decided to leave most of them to show general idea on how you can write your own and submit for me to implement to new versions of firmware.
 
