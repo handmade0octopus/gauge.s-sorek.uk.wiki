@@ -18,7 +18,21 @@ For OBD2 hookup we can only use externally wired button to control the device.
 
 Other option is to connect Gauge.S into junction box of each of the cars, this give us control from cruise control buttons, code to add buttons needs to be added to `config.json`:
 ```json
-// TBA
+        {
+            "header": "Can button",
+            "canId": "0x194",
+            "offset": 3,
+            "hidden": true,
+            "noLog": true
+        },
+        {
+            "header": "Button press",
+            "unit": "b",
+            "expr": "buttonPress(0, x & 0x01 == 0x01, x & 0x90 == 0x90, x & 0x10 == 0x10)",
+            "x": "Can button", 
+            "hidden": false,
+            "noLog": false
+        },
 ```
 
 Please note some pre 2007 cars may work well with junction box too, for example some M57TU2 engines - pending testing though.
