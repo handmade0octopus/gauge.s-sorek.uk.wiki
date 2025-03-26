@@ -7,12 +7,13 @@ Below table presenting pins to connect to OBD2 (dedicated adapter for OBD2 incom
 | --- | --- |
 |Pin 4/5  |   Ground   | 
 |Pin 6   |  Can High | 
+|Pin 7   |  Kline | 
 |Pin 14  |  Can Low |   
 |Pin 16  |   12V |            
 
 ![OBD2-Connector-Pinout (1)](https://github.com/user-attachments/assets/c8128fe1-0dec-4b73-bfbd-55dadddd932d)
 
-For pre 2007 chassis it's not that easy but there are few options, contact us on [DISCORD](https://discord.gg/HzuASUFV4S) to discuss them.
+For pre 2007 chassis it's not that easy but there are few options, contact us on [DISCORD](https://discord.gg/HzuASUFV4S) to discuss them. In general you can try connecting to K-line of OBD2 port.
 
 For OBD2 hookup we can only use externally wired button to control the device.
 
