@@ -38,7 +38,7 @@ Junction box A4010a can be found behind glovebox.
 |Pin 6  | Ground |    
 
 # E60
-As above, can be found behind glovebox.
+A220 same as above, can be found behind glovebox.
 
 |X13581 connector| Pin |
 | --- | --- |
