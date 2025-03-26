@@ -61,3 +61,13 @@ A220 same as above, can be found behind glovebox.
 |Pin 34  |  Can Low | 
 |Pin 40  |  12V  | 
 |Pin 42  |  Ground  | 
+
+# E60 LCI
+A16760
+
+|X16760 connector| Pin |
+| --- | --- |
+|Pin 29   |  Can High | 
+|Pin 30  |  Can Low | 
+|Pin 33  |  12V  | 
+|Pin 34  |  Ground  | 
