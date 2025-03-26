@@ -1,0 +1,48 @@
+# Options
+On 03/2007+ chassis we have option to connect Gauge.S directly to OBD2 port using CAN HIGH and CAN LOW using CAN connector on Gauge.S. Device will go into sleep when ignition is off despite being connected to 12V supply permanently.
+
+
+Below table presenting pins to connect to OBD2 (dedicated adapter for OBD2 incoming):
+|OBD2 connector| Pin |
+| --- | --- |
+|Pin 4/5  |   Ground   | 
+|Pin 6   |  Can High | 
+|Pin 14  |  Can Low |   
+|Pin 16  |   12V |            
+
+![OBD2-Connector-Pinout (1)](https://github.com/user-attachments/assets/c8128fe1-0dec-4b73-bfbd-55dadddd932d)
+
+For pre 2007 chassis it's not that easy but there are few options, contact us on [DISCORD](https://discord.gg/HzuASUFV4S) to discuss them.
+
+For OBD2 hookup we can only use externally wired button to control the device.
+
+Other option is to connect Gauge.S into junction box of each of the cars, this give us control from cruise control buttons, code to add buttons needs to be added to `config.json`:
+```json
+// TBA
+```
+
+Please note some pre 2007 cars may work well with junction box too, for example some M57TU2 engines - pending testing though.
+
+# E9X / E8X / E70
+Junction box A4010a can be found behind glovebox.
+
+|X14271 connector| Pin |
+| --- | --- |
+|Pin 1   |  Can High | 
+|Pin 2  |  Can Low | 
+|Pin 45  |  12V (needs testing) |       
+
+|X14272 connector| Pin |
+| --- | --- |
+|Pin 1/3  |  12V | 
+|Pin 6  | Ground |    
+
+# E60
+As above, can be found behind glovebox.
+
+|X13581 connector| Pin |
+| --- | --- |
+|Pin 32   |  Can High | 
+|Pin 34  |  Can Low | 
+|Pin 40  |  12V  | 
+|Pin 42  |  Ground  | 
