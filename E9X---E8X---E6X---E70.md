@@ -22,7 +22,7 @@ Other option is to connect Gauge.S into junction box of each of the cars, this g
         {
             "header": "Can button",
             "canId": "0x194",
-            "offset": 3,
+            "offset": 2,
             "hidden": true,
             "noLog": true
         },
