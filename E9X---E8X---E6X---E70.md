@@ -29,7 +29,7 @@ Other option is to connect Gauge.S into junction box of each of the cars, this g
         {
             "header": "Button press",
             "unit": "b",
-            "expr": "buttonPress(0, x & 0x01 == 0x01, x & 0x90 == 0x90, x & 0x10 == 0x10)",
+            "expr": "buttonPress(0, x == 0x10, x == 0x90, x == 0x04)",
             "x": "Can button", 
             "hidden": false,
             "noLog": false
