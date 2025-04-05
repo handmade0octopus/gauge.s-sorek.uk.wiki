@@ -44,8 +44,7 @@ Junction box A4010a can be found behind glovebox.
 |X14271 connector| Pin |
 | --- | --- |
 |Pin 1   |  Can High | 
-|Pin 2  |  Can Low | 
-|Pin 45  |  12V (needs testing) |       
+|Pin 2  |  Can Low |    
 
 |X14272 connector| Pin |
 | --- | --- |
