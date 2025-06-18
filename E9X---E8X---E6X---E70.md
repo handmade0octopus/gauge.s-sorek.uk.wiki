@@ -57,6 +57,7 @@ A220 same as above, can be found behind glovebox.
 
 |X13581 connector| Pin |
 | --- | --- |
+|Pin 26 | 12V ignition |
 |Pin 32   |  Can High | 
 |Pin 34  |  Can Low | 
 |Pin 40  |  12V  | 
