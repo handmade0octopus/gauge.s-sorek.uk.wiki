@@ -41,7 +41,7 @@ Please note some pre 2007 cars may work well with junction box too, for example 
 # E9X / E8X / E70
 Junction box A4010a can be found behind glovebox.
 
-|X14271 blue connector| Pin |
+|X14271 blue connector| Pin | Note |
 | --- | --- |
 |Pin 1   |  Can High | 
 |Pin 2  |  Can Low |    
