@@ -48,9 +48,9 @@ Junction box A4010a can be found behind glovebox.
 
 |X14272 black connector| Pin | Note |
 | --- | --- | --- |
-|Pin 1/3  |  12V | Great with ignition off |
+|Pin 1/3  |  12V | Always live, relies on sleep |
 |Pin 6  | Ground |  |
-|Pin 50  |  12V ignition | Recommended, more robust |
+|Pin 50  |  12V ignition | Recommended, uses less power |
 
 # E60
 A220 same as above, can be found behind glovebox.
