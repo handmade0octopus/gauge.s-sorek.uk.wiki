@@ -82,7 +82,7 @@ Pin 1 is from the right (if you hold device like on picture above).
 | Pin 4  | A4      | Yellow   | 3v3 tolerant only!; 4.7kΩ pullup; 1kΩ pullup on v4.3 and newer |
 | Pin 5  | GND     | Orange   |                                                                |
 
-V5.0 offers extra connector and dipswitch configuration.
+### V5.0 offers extra connector and dipswitch configuration.
 
 ### Extra connector
 | Extra | Pin     | Colour   | Notes                                                       |
@@ -93,8 +93,11 @@ V5.0 offers extra connector and dipswitch configuration.
 | Pin 4 | EE      | Yellow   | Configurable input with 1kΩ resistor after opitonal pullup; |
 | Pin 5 | GND     | Orange   |                                                             |
 
-Numbered from top, ON when switched to left
+
 ### Dipswitch configuration
+
+Numbered from top, ON when switched to left
+
 | Dipswitch | Desciption                                                            |
 | ---       | ---                                                                   |
 | Dip 8     | 2.2kΩ pulldown for A6 (if set by itself makes pin 5V tolerant)        |
