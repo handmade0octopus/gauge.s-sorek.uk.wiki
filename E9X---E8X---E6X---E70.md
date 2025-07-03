@@ -56,7 +56,7 @@ Junction box A4010a can be found behind glovebox.
 | --- | --- | --- |
 |Pin 1/3  |  12V | Always live, relies on sleep |
 |Pin 6  | Ground |  |
-|Pin 50  |  12V ignition | Recommended, uses less power |
+|Pin 50  |  12V ignition | Do not use on E9X |
 
 # E60
 A220 same as above, can be found behind glovebox.
