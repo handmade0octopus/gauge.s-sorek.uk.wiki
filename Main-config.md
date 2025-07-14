@@ -1,5 +1,12 @@
 This section explains config.json file outside of "ecuparam" parameters array - those functions can be used to change basic things about how Gauge.S functions.
 
+Most Gauge.S features can now be accessed from menu. If you need to change them by hand they are available in `settings.json` file.
+
+# Loader
+
+New feature
+
+
 ## Screen features
 By default, Gauge.S will be always full brightness, you can control it with some [external parameters](param-config).
 
