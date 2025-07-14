@@ -4,7 +4,15 @@ Most Gauge.S features can now be accessed from menu. If you need to change them 
 
 # Loader
 
-New feature
+New feature allowing you to load multiple .json definition files. Whole structure of definitions folder has been changed so device will ship with all of them predefined. It's much easier now to match Gauge.S to your car by simply selecting chassis (1), ECU (2), and then selecting extra sensors (3) and other QOL things (4) like economy, trip or in near future for example lap and 0-100 kph timers (possible even now using `funData`).
+
+You can access Loader from Settings menu using `Start loader` entry.
+
+Here is example of setting Loader to different car/ecu after you connected it to your car (in this example E90 335d):
+
+
+https://github.com/user-attachments/assets/d535f897-7bf2-4eb8-a7fc-a2eba824d14d
+
 
 
 ## Screen features
