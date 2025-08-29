@@ -25,10 +25,11 @@ All pins are marked on PCB, here is list of PCB pins with their respective name 
 ## Versions differences
 Depending on your PCB version, it varies slightly in terms which FW version you are able to run.
 
-v3.X or older - old style with different type connectors, not applicable there.
-v4.X - ESP32 version with 4 connectors
-v5.X - newest version with 5 connectors
-v5.5 - notable change is moving EA pullup (configurable with dip switch #2) to EE - this allows to use single header for Bosch PST-F1 dual pressure/temp sensor.
+* v3.X or older - old style with different type connectors, not applicable there.
+* v3.4 or newer - do not require K-line pullup as it's integrated.
+* v4.X - ESP32 version with 4 connectors
+* v5.X - newest version with 5 connectors
+* v5.5 - notable change is moving EA pullup (configurable with dip switch #2) to EE - this allows to use single header for Bosch PST-F1 dual pressure/temp sensor.
 
 
 ## Basic pins
