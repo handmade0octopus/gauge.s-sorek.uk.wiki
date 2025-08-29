@@ -16,6 +16,12 @@ https://youtu.be/v5P81D6qujs
 
 ***
 
+# Versions differences
+v3.X or older - old style with different type connectors, not applicable there.
+v4.X - ESP32 version with 4 connectors
+v5.X - newest version with 5 connectors
+v5.5 - notable change is moving EA pullup (configurable with dip switch #2) to EE - this allows to use single header for Bosch PST-F1 dual pressure/temp sensor.
+
 # PCB pinout
 Depending on your PCB version, it varies slightly in terms which FW version you are able to run.
 
@@ -53,7 +59,7 @@ Pin 1 is from the right (if you hold device like on picture above).
 | Pin 2 | +12V   | Red      | Between >5V and <20V                                                  |
 | Pin 3 | K-line | White    |                                                                       |
 | Pin 4 | EC     | Yellow   | Button control (diode protected)                                      |
-| Pin 5 | EA     | Orange   | 3v3 max on v4.3; from v5.0 N-channel MOSFET with configurable pullup  |
+| Pin 5 | EA     | Orange   | 3v3 max on v4.3; from v5.0 N-channel MOSFET with configurable pullup (pre v5.5)  |
 
 ### CAN bus connector
 | CAN   | Pin      | Colour   | Notes                                                   |
@@ -90,7 +96,7 @@ Pin 1 is from the right (if you hold device like on picture above).
 | Pin 1 | A5      | Black    | 12v tolerant only!; 10kΩ - 2.2kΩ voltage divider            |
 | Pin 2 | A6      | Red      | Configurable input with 1kΩ resistor after opitonal pullup; |
 | Pin 3 | A7      | White    | Configurable input with 1kΩ resistor after opitonal pullup; |
-| Pin 4 | EE      | Yellow   | Configurable input with 1kΩ resistor after opitonal pullup; |
+| Pin 4 | EE      | Yellow   | N-channel MOSFET with configurable pullup (v5.5 or newer);  |
 | Pin 5 | GND     | Orange   |                                                             |
 
 
