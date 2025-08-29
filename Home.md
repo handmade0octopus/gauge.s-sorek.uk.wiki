@@ -16,16 +16,20 @@ https://youtu.be/v5P81D6qujs
 
 ***
 
-# Versions differences
+
+
+# PCB pinout
+
+All pins are marked on PCB, here is list of PCB pins with their respective name you can find on the board itself.
+
+## Versions differences
+Depending on your PCB version, it varies slightly in terms which FW version you are able to run.
+
 v3.X or older - old style with different type connectors, not applicable there.
 v4.X - ESP32 version with 4 connectors
 v5.X - newest version with 5 connectors
 v5.5 - notable change is moving EA pullup (configurable with dip switch #2) to EE - this allows to use single header for Bosch PST-F1 dual pressure/temp sensor.
 
-# PCB pinout
-Depending on your PCB version, it varies slightly in terms which FW version you are able to run.
-
-All pins are marked on PCB, here is list of PCB pins with their respective name you can find on the board itself.
 
 ## Basic pins
 * 12V - is for positive voltage
