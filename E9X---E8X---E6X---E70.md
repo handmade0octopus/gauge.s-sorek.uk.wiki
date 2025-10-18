@@ -54,7 +54,7 @@ Junction box A4010a can be found behind glovebox.
 
 |X14272 black connector| Pin | Note |
 | --- | --- | --- |
-|Pin 1/3  |  12V | Always live, relies on sleep |
+|Pin 1/3/19  |  12V | Always live, relies on sleep |
 |Pin 6  | Ground |  |
 |Pin 50  |  12V ignition | Do not use on E9X |
 
