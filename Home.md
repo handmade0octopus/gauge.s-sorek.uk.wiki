@@ -57,7 +57,7 @@ ZH 1.5mm type 5 pin connectors used on current and future desings (since v3.6).
 
 Pin 1 is from the right (if you hold device like on picture above).
 
-### Main connector
+### Main connector (DATA)
 | DATA  | Pin    | Colour   | Notes                                                                 |
 | ---   | ---    | ---      | ---                                                                   |
 | Pin 1 | Ground | Black    |                                                                       |
@@ -95,7 +95,7 @@ Pin 1 is from the right (if you hold device like on picture above).
 
 ### V5.0 offers extra connector and dipswitch configuration.
 
-### Extra connector
+### Extra connector (ANALOG2)
 | Extra | Pin     | Colour   | Notes                                                       |
 | ---   | ---     | ---      | ---                                                         |
 | Pin 1 | A5      | Black    | 12v tolerant only!; 10kΩ - 2.2kΩ voltage divider            |
