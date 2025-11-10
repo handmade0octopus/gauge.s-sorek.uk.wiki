@@ -12,10 +12,10 @@ Need to connect SCL to RX and EB to TX of [pretty much any GPS module](https://s
 
 On V.KEL TTL module connect wires:
 ```
-G -> GND (orange)
-R -> SCL (red)
-T -> EB  (yellow)
-V -> 3v3 (white)
+G -> GND (orange - Pin 5)
+R -> SCL (red - Pin 2)
+T -> EB  (yellow - Pin 4)
+V -> 3v3 (white - Pin 3)
 ```
 
 Set ``"gps": true`` in main config to enable it.
@@ -84,3 +84,20 @@ Here is oil pressure:
 //      "expr": "2.5*(filter(\"Analog 1\", 10)-0.5)" // for bar
 },
 ```
+
+### For V5.5+ PCB
+For those PCB versions I changed pullup from EA to EE pin (12V 510 Ohm pullup) so we can use single connector to get power to and signals from Bosch sensor. For previous ones you can use same trick but you need to get EA pin from main connector. I tested it for couple of hours and sensor seems to be alright with this configuration as it uses minimal amount of current.
+
+The right definitions are now in `3-Sensors` folder and you can [use loader](https://github.com/handmade0octopus/gauge.s-sorek.uk/wiki/Main-config#loader) to select it - everything is preconfigured.
+
+Before you attach Bosch sensor to those pins it is recommended to first turn dip switches ON one with numbers: `2, 5 and 6`
+<img width="823" height="472" alt="dipswitches" src="https://github.com/user-attachments/assets/e2743e70-52f5-45d0-9cb5-e4ce2bb480d2" />
+
+The rest should be switched OFF (except Dip 1 as this one should be switched depending on your configuration).
+
+Then you need to connect it according to the table to the extra connector:
+| Gauge.S Pin | Gauge.S Default wire colour | Pin name | Bosch Pin |
+| Pin 2       | Red    | A6  | Pin 5 |
+| Pin 3       | White  | A7  | Pin 2 |
+| Pin 4       | Yellow | EE  | Pin 3 |
+| Pin 5       | Orange | GND | Pin 4 |
