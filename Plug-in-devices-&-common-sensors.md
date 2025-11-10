@@ -95,7 +95,7 @@ Before you attach Bosch sensor to those pins it is recommended to first turn dip
 
 The rest should be switched OFF (except Dip 1 as this one should be switched depending on your configuration).
 
-Then you need to connect it according to the table to the extra connector:
+Then you need to connect it according to the table to the extra connector (ANALOG2):
 | Gauge.S Pin | Gauge.S Default wire colour | Pin name | Bosch Pin |
 | ---         | ---    | --- | ---   |
 | Pin 2       | Red    | A6  | Pin 5 |
