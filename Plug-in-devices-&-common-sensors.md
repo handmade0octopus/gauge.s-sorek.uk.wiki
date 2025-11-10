@@ -97,6 +97,7 @@ The rest should be switched OFF (except Dip 1 as this one should be switched dep
 
 Then you need to connect it according to the table to the extra connector:
 | Gauge.S Pin | Gauge.S Default wire colour | Pin name | Bosch Pin |
+| ---         | ---    | --- | ---   |
 | Pin 2       | Red    | A6  | Pin 5 |
 | Pin 3       | White  | A7  | Pin 2 |
 | Pin 4       | Yellow | EE  | Pin 3 |
