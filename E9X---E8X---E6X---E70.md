@@ -1,6 +1,6 @@
 # Options
 
-### NOTE: It's always recommended to use PT-cain in junction box. It gives you few parameters available from CAN bus directly even on oldest cars and cruise control stalk operation of Gauge.S is also available.
+### NOTE: It's always recommended to use PT-can in junction box. It gives you few parameters available from CAN bus directly even on oldest cars and cruise control stalk operation of Gauge.S is also available.
 
 On 03/2007+ chassis we have option to connect Gauge.S directly to OBD2 port using CAN HIGH and CAN LOW using CAN connector on Gauge.S. Device will go into sleep when ignition is off despite being connected to 12V supply permanently.
 
