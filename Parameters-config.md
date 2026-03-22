@@ -437,6 +437,7 @@ If CAN bus is constantly running, you can use wakup code in `settings.json`:
     "sleepTime": 30 // default 0 - disabled, after 30s of inactivity (no button, no responses) device will go to sleep
  }
 }
+```
 
 ## fundata.json
 ### getData(name, index) setData(name, index)
@@ -445,6 +446,7 @@ There is additional file that can be sideloaded that lets you define constants a
 Here is example use, although while it ~~may~~ will probably change in future, you can write your own code. Planned features for this are also printing directly to screen and using separate buttons and menu options to trigger/toggle them.
 
 Example:
+
 ```json
 // fundata.json
 {
@@ -463,6 +465,7 @@ Example:
 ```
 
 Then in `config.json` you can use this to display best time:
+
 ```json
 {
   "header": "0 to 100 time",       // Display best 0-100 kph
